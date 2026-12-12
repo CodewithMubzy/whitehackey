@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy Birthday, WHITE HACKEY</title>
+<meta name="claude:search" content="A cinematic birthday experience styled as a hacking movie. A start screen launches a fake breach with sound effects, screen shake, falling code and fireworks, then reveals a birthday message and a small capture the flag challenge for a cybersecurity learner nicknamed White Hackey. Similar to a hacker intro, retro terminal and CTF puzzle.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#04091a;--panel:#091426;--ink:#e8f1ff;--dim:#7f95b8;--acc:#4cc9ff;--warn:#ffd166;--ok:#7dffb2;--pink:#ff7ad9;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#04091a;--panel:#091426;--ink:#e8f1ff}}
+:root[data-theme="dark"]{--bg:#04091a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;min-height:100vh;overflow-x:hidden}
+body.shake{animation:sh .09s linear 14}
+@keyframes sh{0%{transform:translate(0)}25%{transform:translate(-6px,3px)}50%{transform:translate(5px,-4px)}75%{transform:translate(-3px,-3px)}100%{transform:translate(0)}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;background:repeating-linear-gradient(0deg,#0000 0 2px,#00000030 3px);mix-blend-mode:multiply}
+#rain,#fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#rain{z-index:0;opacity:.5}#fw{z-index:6}
+main{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:16px 14px 70px}
+.win{background:color-mix(in srgb,var(--panel) 90%,transparent);border:1px solid #1d3354;border-radius:10px;overflow:hidden;box-shadow:0 0 44px #4cc9ff22;margin-bottom:16px}
+.bar{display:flex;gap:7px;align-items:center;padding:9px 12px;border-bottom:1px solid #1d3354;color:var(--dim);font-size:12px}
+.bar i{width:10px;height:10px;border-radius:50%;background:#2a4268;display:block}
+.bar span{margin-left:8px;flex:1}
+.bar button,#skip{background:none;border:1px solid #1d3354;color:var(--dim);font:inherit;font-size:12px;padding:3px 9px;border-radius:6px;cursor:pointer}
+#t{padding:14px;min-height:180px;word-break:break-word}
+.l{white-space:pre-wrap;margin:2px 0}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.dim{color:var(--dim)}.acc{color:var(--acc)}.red{color:#ff6b81}
+#gate{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 40%,#0c2147,#030612 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px}
+#gate h2{margin:0;font-size:clamp(26px,8vw,54px);letter-spacing:.14em;color:#fff;text-shadow:0 0 24px var(--acc)}
+#gate p{margin:0;color:var(--dim);max-width:34ch}
+#go{margin-top:10px;background:var(--acc);color:#02101f;border:0;font:inherit;font-weight:700;font-size:17px;letter-spacing:.12em;padding:15px 28px;border-radius:8px;cursor:pointer;animation:pl 1.6s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 14px #4cc9ff22,0 0 40px #4cc9ff}}
+#grant{display:none;text-align:center;font-size:clamp(26px,9vw,58px);letter-spacing:.2em;color:var(--ok);padding:34px 0;text-shadow:0 0 26px var(--ok)}
+#card{display:none;padding:24px 18px;text-align:center}
+h1{margin:6px 0 4px;font-size:clamp(32px,11vw,72px);line-height:1.04;letter-spacing:.04em;color:#fff;text-shadow:0 0 18px var(--acc),0 0 50px #4cc9ff77}
+h1.g{animation:gl .5s steps(2) 4}
+@keyframes gl{0%{transform:translate(0)}25%{transform:translate(-4px,1px);color:var(--acc)}50%{transform:translate(4px,-2px);color:var(--pink)}75%{transform:translate(-2px,0);color:var(--warn)}100%{transform:translate(0)}}
+.sub{color:var(--acc);margin:0 0 18px}
+.msg{text-align:left;max-width:60ch;margin:0 auto}.msg p{margin:0 0 12px}
+.log{text-align:left;max-width:60ch;margin:18px auto 0;border:1px dashed #2a4268;border-radius:8px;padding:12px 14px;font-size:13px;color:var(--dim)}
+.log b{color:var(--ok);font-weight:400}
+.sign{margin-top:16px;color:var(--dim)}
+#ctf{display:none;padding:18px}
+#ctf h3{margin:0 0 6px;color:var(--warn);font-size:18px}
+.enc{display:block;background:#050c1c;border:1px solid #2a4268;border-radius:6px;padding:10px;margin:10px 0;color:var(--ok);word-break:break-all;user-select:all}
+.row{display:flex;gap:8px;align-items:center;padding:10px 14px;border-top:1px solid #1d3354}
+#ctf .row{padding:0;border:0;margin-top:8px}
+.row span{color:var(--ok)}
+input{flex:1;min-width:0;background:#050c1c;border:1px solid #2a4268;border-radius:6px;padding:9px;color:var(--ink);font:inherit;font-size:16px;outline:0}
+#i{background:none;border:0;padding:0}
+.btn{background:#0f1e38;border:1px solid #2a4268;color:var(--acc);font:inherit;font-size:14px;padding:9px 13px;border-radius:6px;cursor:pointer}
+.btn:focus-visible,input:focus-visible,#go:focus-visible,.bar button:focus-visible,#skip:focus-visible{outline:2px solid var(--acc)}
+#res{margin-top:12px}
+.xp{height:12px;border:1px solid #2a4268;border-radius:6px;overflow:hidden;margin:10px 0}
+.xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--ok));transition:width 2.2s ease}
+#win{display:none;margin-top:14px;padding:14px;border:1px solid var(--ok);border-radius:8px;box-shadow:0 0 30px #7dffb244;text-align:left}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px}
+#cli{display:none}
+.cf{position:fixed;top:-30px;z-index:5;pointer-events:none;animation:fall linear forwards;font-weight:700}
+@keyframes fall{to{transform:translateY(112vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.cf{display:none}h1.g,body.shake,#go{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas><canvas id="fw" aria-hidden="true"></canvas>
+<div id="gate">
+  <div class="dim">SECURE CHANNEL // ENCRYPTED</div>
+  <h2>TARGET LOCKED</h2>
+  <p>Incoming transmission for <span class="acc">WHITE HACKEY</span>. Turn your sound on, then start.</p>
+  <button id="go">INITIATE BREACH</button>
+</div>
+<main>
+  <div class="win">
+    <div class="bar"><i></i><i></i><i></i><span>whitehackey@birthday:~</span><button id="skip">skip</button><button id="mute">sound: on</button></div>
+    <div id="t" aria-live="polite"></div>
+  </div>
+  <div id="grant">ACCESS GRANTED</div>
+  <section class="win" id="card">
+    <div class="dim" style="font-size:12px">birthday.exe v1.0 unlocked a new release</div>
+    <h1 id="h">HAPPY BIRTHDAY<br>WHITE HACKEY</h1>
+    <p class="sub">Future pentester. Defender of the weak. Legend loading at 100%.</p>
+    <div class="msg">
+      <p>Today the whole network is celebrating you. No exploit needed, the door was open the moment you showed up.</p>
+      <p>You picked the white hat road: finding the cracks so other people stay safe. That takes curiosity, patience and a good heart, and you carry all three.</p>
+      <p>May your firewalls hold, your labs never crash, your scripts run first try, every CTF flag fall to you and your bug bounties be huge. May your coffee never run out and your WiFi never drop.</p>
+      <p>Keep learning, keep building, keep breaking things only with permission. The industry is lucky to be getting you.</p>
+    </div>
+    <div class="log">
+      <div>$ git log --oneline --birthday</div>
+      <div><b>+</b> one more year of experience unlocked</div>
+      <div><b>+</b> skills upgraded: curiosity, discipline, ethics</div>
+      <div><b>+</b> bugs fixed: self-doubt (patched permanently)</div>
+      <div><b>!</b> known issue: too awesome, no fix planned</div>
+    </div>
+    <div class="sign">Compiled with respect by your guy, <span class="acc">Mubaraq</span></div>
+    <div class="dim" style="margin-top:14px;font-size:12px">Tap anywhere for fireworks</div>
+  </section>
+  <section class="win" id="ctf">
+    <h3>BONUS CHALLENGE: pick the strongest password</h3>
+    <div>A hacker deserves a real gift, so earn it. Tap the strongest password to unlock it.</div>
+    <div class="row" style="flex-wrap:wrap;padding:0;border:0;margin:12px 0 4px">
+      <button class="btn pw" data-a="0">1234</button>
+      <button class="btn pw" data-a="1">W#9k!xQ2$vL</button>
+      <button class="btn pw" data-a="0">password</button>
+    </div>
+    <div id="res"></div>
+    <div id="win">
+      <div class="ok">CORRECT. +1000 XP</div>
+      <div class="xp"><i id="xpb"></i></div>
+      <div class="acc">LEVEL UP: Script Kiddie to White Hat Legend</div>
+      <p>You nailed it, and you are going to nail this whole year too. Remember this: every great pentester started by being curious on a normal day. Today I am proud to call you my guy. Many happy returns, WHITE HACKEY. Your gift is waiting: come and collect it from me.</p>
+    </div>
+  </section>
+  <section class="win" id="cli">
+    <div class="bar"><i></i><i></i><i></i><span>interactive shell</span></div>
+    <div id="out" style="padding:12px 14px"></div>
+    <div class="chips" id="chips"></div>
+    <div class="row"><span>$</span><input id="i" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type help"></div>
+  </section>
+</main>
+<script>
+const T=document.getElementById('t');let skip=false,started=false,on=true,AC=null;
+const sleep=ms=>new Promise(r=>setTimeout(r,skip?0:ms));
+document.getElementById('skip').onclick=()=>{skip=true};
+const mb=document.getElementById('mute');mb.onclick=()=>{on=!on;mb.textContent='sound: '+(on?'on':'off')};
+function beep(f,d,ty,v){if(!on||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain();o.type=ty||'square';o.frequency.value=f;g.gain.setValueAtTime(v||.04,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function pop(){beep(120+Math.random()*80,.25,'sawtooth',.05);beep(900+Math.random()*600,.12,'triangle',.03)}
+function tune(){const n=[[392,.5],[392,.5],[440,1],[392,1],[523,1],[494,2],[392,.5],[392,.5],[440,1],[392,1],[587,1],[523,2],[392,.5],[392,.5],[784,1],[659,1],[523,1],[494,1],[440,1],[698,.5],[698,.5],[659,1],[523,1],[587,1],[523,2]];let t=0;n.forEach(([f,b])=>{setTimeout(()=>{beep(f,b*.3,'triangle',.055);beep(f/2,b*.3,'sine',.04)},t*1000);t+=b*.32})}
+let loopT=null;
+function loop(){if(loopT)return;const go=()=>{if(on)tune();loopT=setTimeout(go,8800)};go()}
+function fanfare(){[523,659,784,1047,784,1047].forEach((f,k)=>setTimeout(()=>{beep(f,.25,'triangle',.09);beep(f/2,.25,'sine',.05)},k*130))}
+function line(txt,cls,host){const d=document.createElement('div');d.className='l '+(cls||'');d.textContent=txt;(host||T).appendChild(d);d.scrollIntoView({block:'nearest'});return d}
+async function typeLine(txt,cls,sp){const d=line('',cls);let k=0;for(const c of txt){d.textContent+=c;if(!skip&&k++%3==0)beep(1400+Math.random()*400,.02,'square',.012);await sleep(sp||14)}return d}
+async function bar(label){const d=line('');for(let i=0;i<=20;i++){d.textContent=label+' ['+'#'.repeat(i)+'.'.repeat(20-i)+'] '+i*5+'%';if(i%2==0)beep(300+i*30,.04,'square',.02);await sleep(50)}d.classList.add('ok')}
+const hex=()=>Array(8).fill(0).map(()=>(Math.random()*256|0).toString(16).padStart(2,'0')).join(' ');
+async function dump(n){for(let i=0;i<n;i++){line('0x'+(4096+i*8).toString(16)+'  '+hex()+'  '+hex(),'dim');await sleep(40)}}
+
+/* matrix rain */
+const cv=document.getElementById('rain'),cx=cv.getContext('2d');let cols=[],fs=16,fast=false;
+function size(){cv.width=innerWidth;cv.height=innerHeight;cols=Array(Math.ceil(cv.width/fs)).fill(0).map(()=>Math.random()*-50)}size();addEventListener('resize',size);
+const gl='01<>/{}[]#$%&*+=ABCDEF';
+setInterval(()=>{cx.fillStyle='rgba(4,9,26,.14)';cx.fillRect(0,0,cv.width,cv.height);cx.font=fs+'px monospace';cols.forEach((y,i)=>{cx.fillStyle=Math.random()>.96?'#fff':'#4cc9ff';cx.fillText(gl[Math.random()*gl.length|0],i*fs,y*fs);cols[i]=(y*fs>cv.height&&Math.random()>.975)?0:y+(fast?1.7:1)})},55);
+
+/* fireworks */
+const fw=document.getElementById('fw'),fx=fw.getContext('2d');let ps=[];
+function fsz(){fw.width=innerWidth;fw.height=innerHeight}fsz();addEventListener('resize',fsz);
+function burst(x,y){const c=['#4cc9ff','#ffffff','#ffd166','#7dffb2','#ff7ad9'][Math.random()*5|0];for(let i=0;i<80;i++){const a=Math.random()*6.283,s=1+Math.random()*5;ps.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c})}}
+(function fl(){fx.clearRect(0,0,fw.width,fw.height);ps=ps.filter(p=>p.l>0);for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.985;p.l-=.012;fx.globalAlpha=Math.max(p.l,0);fx.fillStyle=p.c;fx.fillRect(p.x,p.y,3,3)}fx.globalAlpha=1;requestAnimationFrame(fl)})();
+function show(n){for(let k=0;k<n;k++)setTimeout(()=>{burst(innerWidth*(.12+Math.random()*.76),innerHeight*(.12+Math.random()*.45));pop()},k*320)}
+addEventListener('pointerdown',e=>{if(started&&e.target.tagName!=='INPUT'){burst(e.clientX,e.clientY);pop()}});
+function confetti(n){const sy=['0','1','*','</>','#','{}','HB'];for(let k=0;k<n;k++){const s=document.createElement('span');s.className='cf';s.textContent=sy[Math.random()*sy.length|0];s.style.left=Math.random()*100+'vw';s.style.fontSize=(12+Math.random()*16)+'px';s.style.animationDuration=(3+Math.random()*4)+'s';s.style.animationDelay=Math.random()*1.5+'s';s.style.color=['#4cc9ff','#fff','#ffd166','#7dffb2'][k%4];document.body.appendChild(s);setTimeout(()=>s.remove(),9500)}}
+
+async function boot(){
+ await typeLine('$ sudo ./birthday_exploit --target "WHITE HACKEY"','acc');
+ await typeLine('[sudo] password for mubaraq: ********','dim');
+ await typeLine('[ OK ] Authorised test only. Friendly target confirmed.','ok');
+ await typeLine('[ .. ] Tracing route to birthday.local','dim');
+ await typeLine('  1  192.168.0.1     2 ms\n  2  10.12.7.254     9 ms\n  3  197.210.x.x    31 ms  (Nigeria)\n  4  whitehackey.lan  0 ms  <-- TARGET','dim',6);
+ await bar('Bypassing the age firewall   ');
+ await dump(5);
+ await typeLine('[WARN] Target gained 1 year of experience overnight','warn');
+ await bar('Cracking the cake hash       ');
+ await typeLine('[ OK ] Hash cracked. Plaintext: chocolate cake','ok');
+ await bar('Injecting happiness payload  ');
+ await typeLine('[ OK ] Root obtained. Escalating celebration...','ok');
+ fast=true;beep(80,.8,'sawtooth',.09);await sleep(500);
+ document.body.classList.add('shake');beep(60,1.2,'sawtooth',.1);
+ const g=document.getElementById('grant');g.style.display='block';show(5);await sleep(1400);
+ document.body.classList.remove('shake');g.style.display='none';reveal();
+}
+function reveal(){const c=document.getElementById('card');c.style.display='block';document.getElementById('h').classList.add('g');confetti(80);loop();show(10);
+ ['ctf','cli'].forEach(id=>document.getElementById(id).style.display='block');
+ c.scrollIntoView({behavior:'smooth'});out('Shell ready. Type help.','dim')}
+document.getElementById('go').onclick=()=>{try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}started=true;document.getElementById('gate').style.display='none';beep(600,.15,'square',.05);boot()};
+
+/* CTF */
+document.querySelectorAll('.pw').forEach(b=>b.onclick=()=>{const r=document.getElementById('res');
+ if(b.dataset.a==='1'){r.className='ok';r.textContent='Correct! Long, random and full of symbols wins.';document.getElementById('win').style.display='block';setTimeout(()=>document.getElementById('xpb').style.width='100%',50);show(18);confetti(60);fanfare()}
+ else{r.className='red';r.textContent='Not that one. Short or common passwords get cracked in seconds. Try again!';beep(150,.3,'sawtooth',.06)}});
+
+/* shell */
+const O=document.getElementById('out'),I=document.getElementById('i');
+function out(t,c){line(t,c,O)}
+const cmds={
+ help:()=>out('commands: whoami, nmap, cake, wish, sudo, fireworks, matrix, clear','acc'),
+ whoami:()=>out('whitehackey: ethical hacker, future pentester, birthday legend','ok'),
+ nmap:()=>{out('PORT     STATE SERVICE\n7/tcp    open  joy\n80/tcp   open  cake\n443/tcp  open  gifts (encrypted)\nResult: 0 vulnerabilities, 100% vibes','ok')},
+ cake:()=>out('      ,   ,   ,\n     i   i   i\n   ,-+---+---+-.\n   | HAPPY BDAY |\n  ,+--------------+.\n  | WHITE HACKEY |\n  +--------------+\nmake a wish, then blow out the candles','warn'),
+ wish:()=>{out('Wish accepted. Status: queued for the universe. ETA: this year.','ok');confetti(40);show(4)},
+ fireworks:()=>show(12),
+ sudo:()=>out('You are already root of this party. Happy birthday!','ok'),
+ matrix:()=>{fast=!fast;out('Rain speed toggled.','dim')},
+ clear:()=>{O.textContent=''}
+};
+function run(v){v=v.trim().toLowerCase();if(!v)return;out('$ '+v,'dim');const k=v.split(' ')[0];(cmds[k]||(()=>out('command not found: '+k+'. Type help.','warn')))()}
+I.addEventListener('keydown',e=>{if(e.key==='Enter'){run(I.value);I.value=''}});
+const ch=document.getElementById('chips');
+['help','whoami','nmap','cake','wish','fireworks'].forEach(c=>{const b=document.createElement('button');b.className='btn';b.textContent=c;b.onclick=()=>run(c);ch.appendChild(b)});
+</script>
+</body>
+</html>
